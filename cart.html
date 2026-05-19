@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cart | FALURA</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+
+<style>
+
+.cart-box{
+    max-width:800px;
+    margin:120px auto;
+}
+
+.cart-item{
+    background:#1a1a1a;
+    padding:20px;
+    border-radius:12px;
+    margin-bottom:20px;
+}
+
+</style>
+
+</head>
+
+<body class="text-light">
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+<div class="container">
+
+<a class="navbar-brand fw-bold" href="index.html">FALURA</a>
+
+<button class="navbar-toggler"
+type="button"
+data-bs-toggle="collapse"
+data-bs-target="#navmenu"
+aria-controls="navmenu"
+aria-expanded="false"
+aria-label="Toggle navigation">
+
+<span class="navbar-toggler-icon"></span>
+
+</button>
+
+<div class="collapse navbar-collapse" id="navmenu">
+
+<ul class="navbar-nav ms-auto">
+    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+    <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+    <li class="nav-item"><a class="nav-link" href="ingredients.html">Ingredients</a></li>
+    <li class="nav-item"><a class="nav-link" href="faq.html">FAQ</a></li>
+    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+    <li class="nav-item">
+    <a class="nav-link" href="cart.html">Cart 🛒</a>
+    </li>
+</ul>
+
+<ul class="navbar-nav" id="authArea"></ul>
+
+</div>
+</div>
+</nav>
+
+<ul class="navbar-nav" id="authArea"></ul>
+
+<body class="text-light">
+
+<div class="container cart-box">
+
+    <h2 class="mb-4 text-center">Your Cart 🛒</h2>
+
+    <div id="cartContainer"></div>
+
+    <h3 class="mt-4" id="totalPrice"></h3>
+
+    <button class="btn btn-purple mt-3" onclick="goToCheckout()">
+        Proceed To Checkout
+    </button>
+
+</div>
+
+<script>
+
+const cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+const container = document.getElementById("cartContainer");
+
+let total = 0;
+
+// DISPLAY ITEMS
+cart.forEach((item, index) => {
+
+    total += item.price * item.quantity;
+
+    container.innerHTML += `
+    
+    <div class="cart-item">
+
+        <h4>${item.name}</h4>
+
+        <p>Price: ₹${item.price}</p>
+
+        <p>Quantity: ${item.quantity}</p>
+
+        <p>Total: ₹${item.price * item.quantity}</p>
+
+        <button class="btn btn-danger"
+            onclick="removeItem(${index})">
+            Remove
+        </button>
+
+    </div>
+    `;
+});
+
+// TOTAL
+document.getElementById("totalPrice").innerText =
+    "Grand Total: ₹" + total;
+
+// REMOVE ITEM
+function removeItem(index){
+
+    cart.splice(index, 1);
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    location.reload();
+}
+
+// CHECKOUT
+function goToCheckout(){
+
+    // CHECK LOGIN
+    const currentUser =
+        JSON.parse(localStorage.getItem("currentUser"));
+
+    if(!currentUser){
+        alert("Please login first 🔐");
+        window.location.href = "auth.html";
+        return;
+    }
+
+    // EMPTY CART
+    if(cart.length === 0){
+        alert("Cart is empty ⚠️");
+        return;
+    }
+
+    // DEBUG
+    console.log("Going to checkout...");
+
+    // REDIRECT
+    window.location.href = "./checkout.html";
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,452 @@
+body {
+    background-color: #0f0f0f;
+    padding-top: 70px;
+}
+
+.hero {
+    height: 100vh;
+    background: linear-gradient(135deg, #0f0f0f, #1a1a1a);
+}
+
+.btn-purple {
+    background-color: #7b2cbf;
+    color: white;
+    border-radius: 30px;
+    padding: 10px 30px;
+    letter-spacing: 1px;
+    transition: 0.3s ease;
+}
+
+.btn-purple:hover {
+    background-color: #9d4edd;
+    box-shadow: 0 0 20px rgba(123, 44, 191, 0.5);
+}
+
+.card-dark {
+     background-color: #1a1a1a;
+    border-radius: 12px;
+    border: 1px solid #2a2a2a;
+    transition: 0.3s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.card-dark:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 15px #7b2cbf;
+}
+
+.product-placeholder {
+    height: 300px;
+    background-color: #1a1a1a;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #7b2cbf;
+    font-weight: bold;
+    border: 1px solid #2a2a2a;
+}
+
+.product-box{
+    height:650px;
+
+    background:
+    radial-gradient(circle at center,
+    rgba(123,44,191,0.18),
+    #111 70%);
+
+    border-radius:25px;
+
+    border:1px solid #2a2a2a;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    overflow:hidden;
+
+    position:relative;
+}
+.product-image{
+    max-height:500px;
+    width:auto;
+    object-fit:contain;
+
+    mix-blend-mode: screen;
+
+    filter:
+        drop-shadow(0 0 25px rgba(123,44,191,0.4));
+
+    transition:0.5s ease;
+}
+
+.product-image:hover{
+    transform:scale(1.05) rotate(-2deg);
+}
+
+.product-image:hover{
+    transform:scale(1.05) rotate(-2deg);
+    filter:drop-shadow(0 0 35px rgba(123,44,191,0.6));
+}
+
+.product-box:hover {
+    box-shadow: 0 0 30px rgba(123, 44, 191, 0.4);
+}
+
+ .flavor-badge{
+ display:inline-block;
+ background:#1c1c1c;
+ border:1px solid #6f42c1;
+ color:#ffffff;
+ padding:6px 14px;
+ border-radius:20px;
+ font-size:14px;
+ font-weight:500;
+ font-family:'Poppins',sans-serif;
+}
+
+.feature-card {
+    background-color: #1a1a1a;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #2a2a2a;
+    text-align: center;
+    font-weight: 500;
+    transition: 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 15px rgba(123, 44, 191, 0.4);
+}
+
+.price-section {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+.price {
+    color: #7b2cbf;
+    font-weight: 700;
+}
+
+.volume {
+    color: #bbbbbb;
+    font-size: 1rem;
+}
+
+
+
+.fade-in {
+    animation: fadeIn 1.2s ease-in;
+}
+
+
+@keyframes fadeIn {
+    from { 
+        opacity: 0; 
+        transform: translateY(20px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+.spec-card {
+    background-color: #1a1a1a;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #2a2a2a;
+    height: 100%;
+    transition: all 0.3s ease;
+}
+
+.spec-card h5 {
+    margin-bottom: 10px;
+}
+
+.spec-card p {
+    color: #bbbbbb;
+    font-size: 0.9rem;
+}
+
+.spec-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 25px rgba(123, 44, 191, 0.4);
+}
+
+
+
+.pack-card {
+    background-color: #1a1a1a;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #2a2a2a;
+    text-align: center;
+    transition: 0.3s ease;
+    cursor: pointer;
+}
+
+.pack-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 0 20px rgba(123, 44, 191, 0.4);
+}
+
+.pack-card h6 {
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.pack-card p {
+    color: #7b2cbf;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.pack-card.popular {
+    border: 1px solid #2a2a2a;
+}
+
+.pack-card.selected {
+    background-color: white;
+    color: black;
+    border: 2px solid #7b2cbf;
+}
+
+.pack-card.selected p {
+    color: #7b2cbf;
+}
+.pack-card.popular {
+    border: 2px solid #7b2cbf;
+}
+
+/* FOR CONTACT.HTML */
+/* CONTACT PAGE */
+
+.contact-hero{
+text-align:center;
+padding:120px 20px 60px;
+}
+
+.contact-hero h1{
+font-size:48px;
+letter-spacing:2px;
+margin-bottom:10px;
+color:#ffffff;
+font-weight:600;
+}
+.contact-hero p{
+color:#bfbfbf;
+font-size:18px;
+}
+
+.contact-container{
+display:flex;
+justify-content:center;
+gap:80px;
+padding:40px 10%;
+flex-wrap:wrap;
+}
+
+.contact-form{
+background:#1a1a1a;
+padding:40px;
+border-radius:10px;
+width:350px;
+}
+
+.contact-form h2{
+margin-bottom:20px;
+font-weight:600;
+color:#ffffff;
+}
+
+.contact-form input,
+.contact-form textarea{
+width:100%;
+padding:14px;
+margin-bottom:15px;
+border:none;
+border-radius:6px;
+background:#2a2a2a;
+color:white;
+font-size:14px;
+}
+
+.contact-form textarea{
+resize:none;
+height:120px;
+}
+
+.contact-form button{
+width:100%;
+padding:14px;
+background:#d4af37;
+border:none;
+color:black;
+font-weight:bold;
+border-radius:6px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.contact-form button:hover{
+background:#c89c2c;
+}
+
+.contact-info{
+max-width:350px;
+color:#ffffff;
+}
+
+.contact-info h2{
+margin-bottom:20px;
+}
+
+.contact-info p{
+color:#e5e5e5;
+line-height:1.8;
+}
+.social-links{
+margin-top:20px;
+}
+
+.social-links a{
+display:block;
+color:#d4af37;
+text-decoration:none;
+margin-bottom:10px;
+}
+
+footer{
+text-align:center;
+padding:40px;
+margin-top:60px;
+border-top:1px solid #333;
+color:#777;
+}
+/* About PAGE */
+.about-hero {
+    height: 70vh;
+    background: linear-gradient(135deg, #0f0f0f, #1a1a1a);
+}
+.falura-headline{
+    font-size: 3rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+
+    background: linear-gradient(90deg,#9d4edd,#c77dff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    text-shadow: 0 0 25px rgba(157,78,221,0.6);
+}
+.about-subtext{
+    max-width: 650px;
+    margin: 0 auto;
+    margin-top: 40px;
+}
+.hero-box{
+    display:inline-block;
+    padding:40px 50px;
+    border-radius:20px;
+
+    border:1px solid rgba(255,255,255,0.15);
+
+    background: linear-gradient(145deg,#1a1a1a,#111);
+
+    box-shadow:
+        0 0 25px rgba(123,44,191,0.25);
+
+    max-width:700px;
+}
+body{
+    font-family: 'Poppins', sans-serif;
+}
+h1,h2,h3,h4,h5,h6,.navbar-brand{
+    font-family: 'Montserrat', sans-serif;
+}
+.accordion-button::after {
+    filter: invert(1);
+}
+/* FAQ Accordion Styling */
+
+.accordion-item{
+border-radius:10px;
+margin-bottom:15px;
+overflow:hidden;
+}
+
+.accordion-button{
+font-weight:500;
+font-family: 'Montserrat', sans-serif;
+}
+
+.accordion-button:not(.collapsed){
+background-color:#111;
+color:#fff;
+}
+
+.accordion-button:focus{
+box-shadow:none;
+}
+/*. ------------- INGREDIENTS------------- */
+.formula-box{
+background:#111;
+padding:40px;
+border-radius:12px;
+border:1px solid #6f42c1;
+max-width:800px;
+margin:auto;
+}
+h1,h2,h3{
+letter-spacing:1px;
+}
+/* ========= ANIMATIONS ======= */
+body{
+    animation: pageFade 0.8s ease;
+}
+
+@keyframes pageFade{
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+/*========== GLOW FOR HEADINGS ======= */
+h1,h2{
+    transition:0.3s ease;
+}
+
+h1:hover,h2:hover{
+    text-shadow:0 0 15px rgba(157,78,221,0.6);
+}
+/*. ============== Product image hover Animation============ */
+.product-box{
+    transition:0.4s ease;
+}
+
+.product-box:hover{
+    transform:scale(1.03) rotateX(4deg);
+    box-shadow:0 0 35px rgba(123,44,191,0.5);
+}
+/* image transition */
+.product-placeholder img {
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.product-placeholder img:hover {
+    transform: scale(1.03);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+}
+.falura-headline {
+    animation: fadeIn 1s ease-in;
+}

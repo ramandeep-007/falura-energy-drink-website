@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Products - FALURA</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Your CSS -->
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">FALURA</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu" aria-controls="navmenu" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navmenu">
+            <ul class="navbar-nav ms-auto">
+    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+    <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+    <li class="nav-item"><a class="nav-link" href="ingredients.html">Ingredients</a></li>
+    <li class="nav-item"><a class="nav-link" href="faq.html">FAQ</a></li>
+    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+    <li class="nav-item">
+    <a class="nav-link" href="cart.html">Cart 🛒</a>
+    </li>
+</ul>
+
+<ul class="navbar-nav" id="authArea"></ul>
+        </div>
+    </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<section class="py-5 text-light" style="margin-top:100px;">
+    <div class="container text-center">
+        <h1 class="display-5 fw-bold">Our Signature Blend</h1>
+        <p class="lead">High-Performance Functional Luxury Beverage</p>
+    </div>
+</section>
+
+<!-- PRODUCT SECTION -->
+<section class="py-5 fade-in">
+  <div class="container">
+
+    <div class="row align-items-center g-5">
+
+      <!-- Product Image -->
+      <div class="col-lg-6 text-center">
+        <div class="product-box">
+        <img src="image.png"
+         alt="Falura Can"
+         class="img-fluid product-image">
+        </div>
+      </div>
+
+      <!-- Product Info -->
+      <div class="col-lg-6 text-light">
+
+        <h2 class="fw-bold mb-2">FALURA NOIR</h2>
+
+      <div class="flavor-badge mb-3">
+          Flavor: Noir
+      </div>
+        <p class="text-secondary">
+          A refined functional beverage engineered for sustained energy,
+          mental clarity, and high-performance living.
+        </p>
+<!----   price section----->
+
+   <div class="mt-4">
+  <h5 class="text-light mb-3">Available Packs</h5>
+
+  <div class="row g-3">
+
+    <div class="col-md-4">
+      <div class="pack-card">
+        <h6>4 Pack</h6>
+        <p>₹596</p>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="pack-card popular">
+        <h6>6 Pack</h6>
+        <p>₹894</p>
+        <small class="text-secondary">Most Popular</small>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="pack-card">
+        <h6>12 Pack</h6>
+        <p>₹1788</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+        <!---- Feature Highlights -->
+        <div class="row mt-4">
+
+          <div class="col-sm-6 mb-3">
+            <div class="feature-card">
+              ⚡ Sustained Energy
+            </div>
+          </div>
+
+          <div class="col-sm-6 mb-3">
+            <div class="feature-card">
+              🌿 Adaptogenic Support
+            </div>
+          </div>
+
+          <div class="col-sm-6 mb-3">
+            <div class="feature-card">
+              🚫 No Added Refined Sugar
+            </div>
+          </div>
+
+          <div class="col-sm-6 mb-3">
+            <div class="feature-card">
+              🧠 Focus & Clarity
+            </div>
+          </div>
+
+        </div>
+
+       <button class="btn btn-purple btn-lg mt-4" onclick="addToCart()">
+        Add To Cart 🛒
+      </button>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+<section class="py-5 bg-dark text-light mt-5 pt-5">
+  <div class="container">
+    <h3 class="mb-4 text-center">Product Overview</h3>
+    <p class="text-secondary text-center">
+      FALURA NOIR is engineered to deliver sustained performance,
+      mental sharpness, and refined energy without compromise.
+      Designed for high-achievers who demand consistency.
+    </p>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container text-light">
+    <h3 class="mb-5 text-center">Performance Specifications</h3>
+
+    <div class="row g-4">
+
+      <div class="col-lg-3 col-md-6">
+        <div class="spec-card">
+          <h5>⚡ Energy Release</h5>
+          <p>Smooth, sustained activation without sudden spikes.</p>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6">
+        <div class="spec-card">
+          <h5>🧠 Focus Support</h5>
+          <p>L-Theanine balanced formula for cognitive clarity.</p>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6">
+        <div class="spec-card">
+          <h5>🌿 Adaptogenic Blend</h5>
+          <p>Supports resilience and performance under pressure.</p>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6">
+        <div class="spec-card">
+          <h5>🛡 Formulation Integrity</h5>
+          <p>No added refined sugar. Clean and precise composition.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="py-5 bg-dark text-light text-center">
+  <div class="container">
+    <h4 class="mb-3">Recommended Use</h4>
+    <p class="text-secondary">
+      Consume chilled. Ideal before intense work sessions,
+      workouts, or extended focus periods.
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="text-center py-4 bg-black text-light">
+    © 2026 FALURA. All Rights Reserved.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="global.js"></script>
+
+<script>
+
+let selectedPack = null;
+
+// SELECT PACK
+const packs = document.querySelectorAll('.pack-card');
+
+packs.forEach(pack => {
+
+    pack.addEventListener('click', () => {
+
+        packs.forEach(p => p.classList.remove('selected'));
+
+        pack.classList.add('selected');
+
+        selectedPack = {
+            name: pack.querySelector("h6").innerText,
+            price: parseInt(
+                pack.querySelector("p").innerText.replace("₹", "")
+            )
+        };
+
+        console.log(selectedPack);
+    });
+
+});
+
+// ADD TO CART
+function addToCart() {
+
+    const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+
+    // LOGIN CHECK
+    if (!currentUser) {
+        alert("Please login first 🔐");
+        window.location.href = "auth.html";
+        return;
+    }
+
+    // PACK CHECK
+    if (!selectedPack) {
+        alert("Please select a pack ⚠️");
+        return;
+    }
+
+    // GET CART
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    // CHECK IF ITEM EXISTS
+    const existingItem = cart.find(item => item.name === selectedPack.name);
+
+    if (existingItem) {
+        existingItem.quantity += 1;
+    } else {
+        cart.push({
+            ...selectedPack,
+            quantity: 1
+        });
+    }
+
+    // SAVE
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    alert("Added to cart 🛒");
+
+    console.log(cart);
+}
+
+</script>
+</body>
+</html>

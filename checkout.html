@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Checkout | FALURA</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+.checkout-wrapper{
+    max-width:1100px;
+    margin:120px auto;
+}
+
+.checkout-card{
+    background:#1a1a1a;
+    border:1px solid #2a2a2a;
+    border-radius:20px;
+    padding:35px;
+    box-shadow:0 0 25px rgba(123,44,191,0.2);
+}
+
+.checkout-title{
+    font-weight:700;
+    margin-bottom:25px;
+
+    background:linear-gradient(90deg,#9d4edd,#c77dff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.form-control{
+    background:#2a2a2a;
+    border:1px solid #333;
+    color:white;
+    padding:14px;
+    margin-bottom:15px;
+    border-radius:12px;
+    transition:0.3s ease;
+}
+
+.form-control::placeholder{
+    color:#a1a1a1;
+    opacity:1;
+}
+
+.form-control:focus{
+    background:#2a2a2a;
+    color:white;
+    border:1px solid #7b2cbf;
+    box-shadow:0 0 12px rgba(123,44,191,0.4);
+}
+
+.order-box{
+    background:#111;
+    border-radius:15px;
+    padding:25px;
+    border:1px solid #2a2a2a;
+}
+
+.order-item{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:15px;
+    padding-bottom:10px;
+    border-bottom:1px solid #2a2a2a;
+}
+
+.total-box{
+    font-size:1.3rem;
+    font-weight:600;
+    color:#c77dff;
+}
+
+.payment-option{
+    background:#222;
+    padding:15px;
+    border-radius:12px;
+    margin-bottom:12px;
+    cursor:pointer;
+    transition:0.3s;
+    border:1px solid transparent;
+}
+
+.payment-option:hover{
+    border:1px solid #7b2cbf;
+    transform:translateY(-2px);
+}
+
+.place-btn{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(90deg,#7b2cbf,#9d4edd);
+    color:white;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.place-btn:hover{
+    box-shadow:0 0 20px rgba(123,44,191,0.5);
+}
+
+</style>
+
+</head>
+
+<body class="text-light">
+
+<div class="container checkout-wrapper">
+
+    <div class="row g-4">
+
+        <!-- LEFT SIDE -->
+        <div class="col-lg-7">
+
+            <div class="checkout-card">
+
+                <h2 class="checkout-title">Checkout</h2>
+
+                <h5 class="mb-3">Shipping Details</h5>
+
+                <input type="text" class="form-control" placeholder="Full Name">
+
+                <input type="email" class="form-control" placeholder="Email Address">
+
+                <input type="text" class="form-control" placeholder="Phone Number">
+
+                <input type="text" class="form-control" placeholder="Street Address">
+
+                <div class="row">
+
+                    <div class="col-md-6">
+                        <input type="text" class="form-control" placeholder="City">
+                    </div>
+
+                    <div class="col-md-6">
+                        <input type="text" class="form-control" placeholder="Pincode">
+                    </div>
+
+                </div>
+
+                <h5 class="mt-4 mb-3">Payment Method</h5>
+
+                <div class="payment-option">
+                    💳 Credit / Debit Card
+                </div>
+
+                <div class="payment-option">
+                    📱 UPI Payment
+                </div>
+
+                <div class="payment-option">
+                    💵 Cash On Delivery
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+        <div class="col-lg-5">
+
+            <div class="order-box">
+
+                <h4 class="mb-4">Order Summary</h4>
+
+                <div id="orderItems"></div>
+
+                <hr>
+
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Delivery</span>
+                    <span>₹99</span>
+                </div>
+
+                <div class="d-flex justify-content-between mb-4">
+                    <span>GST</span>
+                    <span>18%</span>
+                </div>
+
+                <div class="d-flex justify-content-between total-box">
+                    <span>Total</span>
+                    <span id="grandTotal"></span>
+                </div>
+
+                <button class="place-btn mt-4" onclick="placeOrder()">
+                    Place Order 🚀
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+// GET CART
+const cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+const orderItems = document.getElementById("orderItems");
+
+let subtotal = 0;
+
+// FIXED PRODUCT INFO ISSUE
+// We now read directly from cart instead of selectedPack
+
+cart.forEach(item => {
+
+    const itemTotal = item.price * item.quantity;
+
+    subtotal += itemTotal;
+
+    orderItems.innerHTML += `
+    <div class="order-item">
+
+        <div>
+            <h6>${item.name}</h6>
+            <small>Qty: ${item.quantity}</small>
+        </div>
+
+        <div>
+            ₹${itemTotal}
+        </div>
+
+    </div>
+    `;
+
+});
+
+// DELIVERY + GST
+const delivery = 99;
+const gst = subtotal * 0.18;
+
+const finalTotal = subtotal + delivery + gst;
+
+// SHOW TOTAL
+
+document.getElementById("grandTotal").innerText =
+    "₹" + finalTotal.toFixed(0);
+
+
+// PLACE ORDER
+function placeOrder(){
+
+    if(cart.length === 0){
+        alert("Cart is empty ⚠️");
+        return;
+    }
+
+    alert("Order Placed Successfully 🎉");
+
+    // CLEAR CART
+    localStorage.removeItem("cart");
+
+    // REDIRECT
+    window.location.href = "index.html";
+}
+
+</script>
+
+</body>
+</html>
